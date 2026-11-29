@@ -5,12 +5,28 @@ import uuid
 
 # Old AI-generated placeholder that some saved rooms still point to.
 LEGACY_PLACEHOLDER_IMAGE = "/static/images/hero-hotel.png"
-# Real photos of Kigali hotel rooms (see static/images/CREDITS.md).
+# Real hotel room photos (see static/images/CREDITS.md).
 REAL_ROOM_IMAGES = [
     "/static/images/kigali-hotel-suite.jpg",
     "/static/images/kigali-hotel-room-classic.jpg",
     "/static/images/kigali-hotel-room-modern.jpg",
 ]
+# A different photo for each demo room, chosen to match its room/bed type.
+# Keyed by room identifier so it is the same in every database.
+ROOM_PHOTOS = {
+    "KIG-SUI-01": "/static/images/kigali-hotel-suite.jpg",         # Garden Suite
+    "TR5-DLX-01": "/static/images/kigali-hotel-room-classic.jpg",  # Deluxe Hill View Double
+    "KGL-LKV-01": "/static/images/kigali-hotel-room-modern.jpg",   # Kivu Skyline Deluxe
+    "TR5-STD-01": "/static/images/room-single.jpg",                # Standard Single Room
+    "TR5-TWN-01": "/static/images/room-twin.jpg",                  # Comfort Twin Room
+    "TR5-FAM-01": "/static/images/room-family.jpg",                # Family Valley Room
+    "TR5-STE-01": "/static/images/room-suite-view.jpg",            # Executive Hill Suite
+    "KGL-KNG-01": "/static/images/room-king.jpg",                  # Superior City King
+    "KGL-DBL-01": "/static/images/room-classic-double.jpg",        # Classic Double Kigali
+    "INZ-STE-01": "/static/images/room-suite-lounge.jpg",          # Garden Terrace Suite
+    "INZ-STD-01": "/static/images/room-studio-kitchenette.jpg",    # Cozy Studio Double
+    "TR5-CAN-01": "/static/images/room-canopy-king.jpg",           # Ruyenzi Canopy King
+}
 
 def generate_room_identifier():
     return "RM-" + uuid.uuid4().hex[:8].upper()
@@ -77,10 +93,10 @@ class Room(models.Model):
     def display_image(self):
         if self.image:
             return self.image.url
-        # Rooms still saved with the old AI-generated placeholder get one of the
-        # real Kigali hotel room photos instead (picked by room id so it stays stable).
+        # Rooms still saved with the old AI-generated placeholder get a real photo
+        # instead: their own one if listed, otherwise one picked by room id.
         if self.image_url == LEGACY_PLACEHOLDER_IMAGE:
-            return REAL_ROOM_IMAGES[(self.pk or 0) % len(REAL_ROOM_IMAGES)]
+            return ROOM_PHOTOS.get(self.identifier) or REAL_ROOM_IMAGES[(self.pk or 0) % len(REAL_ROOM_IMAGES)]
         return self.image_url
     def __str__(self): return f"{self.hotel.name} · {self.name}"
     class Meta:
