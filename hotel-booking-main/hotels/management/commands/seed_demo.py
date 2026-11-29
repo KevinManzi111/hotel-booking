@@ -42,7 +42,7 @@ class Command(BaseCommand):
                 "address": "Ruyenzi Center, Kamonyi (Kigali - Muhanga Road), Southern Province, Rwanda",
                 "rating": Decimal("4.8"),
                 "featured": True,
-                "image_url": "/static/images/hero-hotel.png",
+                "image_url": "/static/images/kigali-serena-pool.jpg",
             }
         )
 
@@ -56,7 +56,7 @@ class Command(BaseCommand):
                 "address": "KN 29 Street, Kiyovu, Kigali, Rwanda",
                 "rating": Decimal("4.9"),
                 "featured": True,
-                "image_url": "/static/images/hero-hotel.png",
+                "image_url": "/static/images/kigali-mille-collines-pool-view.jpg",
             }
         )
 
@@ -69,7 +69,7 @@ class Command(BaseCommand):
                 "address": "KG 674 Street, Kimihurura, Kigali, Rwanda",
                 "rating": Decimal("4.7"),
                 "featured": True,
-                "image_url": "/static/images/hero-hotel.png",
+                "image_url": "/static/images/kigali-mille-collines-garden.jpg",
             }
         )
 
@@ -82,7 +82,7 @@ class Command(BaseCommand):
                 "address": "14 Palm Avenue, Kigali, Rwanda",
                 "rating": Decimal("4.9"),
                 "featured": True,
-                "image_url": "/static/images/hero-hotel.png",
+                "image_url": "/static/images/kigali-hotel-mille-collines.jpg",
             }
         )
 
@@ -108,8 +108,15 @@ class Command(BaseCommand):
             (kigali_view, "Kivu Skyline Deluxe", "KGL-LKV-01", "deluxe", "double", "city", True, True, True, "95.00", 2, "A spacious deluxe room on the Kiyovu ridge, drawing on Lake Kivu light with sweeping Kigali skyline views.", ["Breakfast", "Air conditioning", "City view", "Fast Wi-Fi", "Workspace"]),
         ]
 
+        # Real photos of Kigali hotel rooms, shared out across the demo rooms.
+        ROOM_IMAGES = [
+            "/static/images/kigali-hotel-suite.jpg",
+            "/static/images/kigali-hotel-room-classic.jpg",
+            "/static/images/kigali-hotel-room-modern.jpg",
+        ]
+
         created_rooms = {}
-        for hotel, name, ident, r_type, bed, view, bkfst, ac, quiet, price, cap, desc, a_names in room_records:
+        for index, (hotel, name, ident, r_type, bed, view, bkfst, ac, quiet, price, cap, desc, a_names) in enumerate(room_records):
             room, _ = Room.objects.get_or_create(
                 hotel=hotel,
                 identifier=ident,
@@ -124,7 +131,7 @@ class Command(BaseCommand):
                     "price_per_night": Decimal(price),
                     "capacity": cap,
                     "description": desc,
-                    "image_url": "/static/images/hero-hotel.png",
+                    "image_url": ROOM_IMAGES[index % len(ROOM_IMAGES)],
                 }
             )
             # Ensure attributes match

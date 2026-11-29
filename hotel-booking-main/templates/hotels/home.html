@@ -84,7 +84,7 @@
       {% with room=hotel.available_rooms.0 %}
       <a class="destination-card" href="{% if room %}{% url 'hotels:room_detail' room.pk %}{% else %}{% url 'hotels:room_list' %}{% endif %}">
         {# Use the room photo, then the hotel photo, then a built-in image if neither exists. #}
-        <img src="{% if room.display_image %}{{ room.display_image }}{% elif hotel.image_url %}{{ hotel.image_url }}{% else %}{% static 'images/hero-hotel.png' %}{% endif %}"
+        <img src="{% if room.display_image %}{{ room.display_image }}{% elif hotel.image_url %}{{ hotel.image_url }}{% else %}{% static 'images/kigali-hotel-suite.jpg' %}{% endif %}"
              alt="{{ hotel.name }} in {{ hotel.city }}" loading="lazy">
         {# The frosted label in the bottom-left corner of the card. #}
         <span class="destination-label">
@@ -97,15 +97,15 @@
       {% comment %} If the database has no featured hotels yet, show 3 placeholder cards
          so the design still looks complete. {% endcomment %}
       <a class="destination-card" href="{% url 'hotels:room_list' %}?city=Kigali">
-        <img src="{% static 'images/hero-hotel.png' %}" alt="Hotel in Kigali" loading="lazy">
+        <img src="{% static 'images/kigali-serena-pool.jpg' %}" alt="Hotel pool and gardens in Kigali" loading="lazy">
         <span class="destination-label"><span><i class="bi bi-geo-alt"></i> Kigali</span><span><i class="bi bi-house"></i> City stays</span></span>
       </a>
       <a class="destination-card" href="{% url 'hotels:room_list' %}?city=Ruyenzi">
-        <img src="{% static 'images/auth-hotel-courtyard.jpg' %}" alt="Hotel courtyard in Ruyenzi" loading="lazy">
+        <img src="{% static 'images/kigali-mille-collines-garden.jpg' %}" alt="Hotel garden terrace at dusk" loading="lazy">
         <span class="destination-label"><span><i class="bi bi-geo-alt"></i> Ruyenzi</span><span><i class="bi bi-house"></i> Garden villas</span></span>
       </a>
       <a class="destination-card" href="{% url 'hotels:room_list' %}">
-        <img src="{% static 'images/hotel-entrance-poster.jpg' %}" alt="Palm-lined hotel entrance" loading="lazy">
+        <img src="{% static 'images/kigali-mille-collines-pool-view.jpg' %}" alt="Hotel pool overlooking Kigali's hills" loading="lazy">
         <span class="destination-label"><span><i class="bi bi-geo-alt"></i> Rwanda</span><span><i class="bi bi-house"></i> All stays</span></span>
       </a>
     {% endfor %}
