@@ -3,6 +3,15 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 import uuid
 
+# Old AI-generated placeholder that some saved rooms still point to.
+LEGACY_PLACEHOLDER_IMAGE = "/static/images/hero-hotel.png"
+# Real photos of Kigali hotel rooms (see static/images/CREDITS.md).
+REAL_ROOM_IMAGES = [
+    "/static/images/kigali-hotel-suite.jpg",
+    "/static/images/kigali-hotel-room-classic.jpg",
+    "/static/images/kigali-hotel-room-modern.jpg",
+]
+
 def generate_room_identifier():
     return "RM-" + uuid.uuid4().hex[:8].upper()
 
@@ -65,7 +74,14 @@ class Room(models.Model):
     @property
     def active(self): return self.status == "available"
     @property
-    def display_image(self): return self.image.url if self.image else self.image_url
+    def display_image(self):
+        if self.image:
+            return self.image.url
+        # Rooms still saved with the old AI-generated placeholder get one of the
+        # real Kigali hotel room photos instead (picked by room id so it stays stable).
+        if self.image_url == LEGACY_PLACEHOLDER_IMAGE:
+            return REAL_ROOM_IMAGES[(self.pk or 0) % len(REAL_ROOM_IMAGES)]
+        return self.image_url
     def __str__(self): return f"{self.hotel.name} · {self.name}"
     class Meta:
         ordering = ["price_per_night", "name"]
